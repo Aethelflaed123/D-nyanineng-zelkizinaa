@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      width: 320px; /* Biraz genişlettim uzun yazı sığsın diye */
+      padding: 40px 30px;
+      text-align: center;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      margin: 0 0 30px 0;
+      color: #333;
+      font-size: 26px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column; /* Butonlar uzun yazınca alt alta kaysın diye esneklik */
+      align-items: center;
+      gap: 15px;
+      position: relative;
+    }
+    
+    /* Yan yana durmaları için container */
+    .btn-group {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+      outline: none;
+      white-space: nowrap; /* Yazılar alt satıra kaymasın */
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      z-index: 10;
+    }
+
+    #yes:hover {
+      background-color: #ff3355;
+    }
+
+    #no {
+      background-color: #e0e0e0;
+      color: #333;
+    }
+
+    #no:hover {
+      background-color: #d6d6d6;
+    }
+
+    #message {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      text-align: center;
+      font-size: 30px;
+      color: #ff4d6d;
+      font-weight: bold;
+      z-index: 2000; /* En üstte görünsün */
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2 id="question">Beni seviyor musun? ❤️</h2>
+
+    <div class="buttons">
+      <div class="btn-group">
+        <button id="yes">Evet</button>
+        <button id="no">Hayır</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="message">Biliyordum! ❤️🥰</div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const messageDiv = document.getElementById("message");
+    const card = document.querySelector(".card");
+    const questionH2 = document.getElementById("question");
+
+    let currentScale = 1;
+    let clickCount = 0; // Tıklama sayısını tutuyoruz
+
+    noBtn.addEventListener("click", function() {
+      clickCount++; // Her tıklamada sayacı artır
+
+      // 1. AŞAMA: İlk tıklamada yazı değişsin
+      if (clickCount === 1) {
+        noBtn.innerText = "Emin misin?";
+        currentScale += 0.3;
+        yesBtn.style.transform = `scale(${currentScale})`;
+      } 
+      // 2. AŞAMA: İkinci tıklamada uzun yazı gelsin
+      else if (clickCount === 2) {
+        noBtn.innerText = "Ama ben seni çok seviyorum, hala emin misin?";
+        noBtn.style.fontSize = "12px"; // Yazı sığsın diye fontu küçülttük
+        noBtn.style.padding = "10px 15px"; // Padding'i ayarladık
+        currentScale += 0.4;
+        yesBtn.style.transform = `scale(${currentScale})`;
+      } 
+      // 3. AŞAMA: Üçüncü tıklamada EVET ekranı kaplasın
+      else if (clickCount === 3) {
+        // Hayır butonunu ve kartı gizle veya etkisiz kıl
+        noBtn.style.display = "none";
+        questionH2.style.display = "none";
+        card.style.background = "transparent";
+        card.style.boxShadow = "none";
+
+        // Evet butonunu tüm ekrana yay
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100vw";
+        yesBtn.style.height = "100vh";
+        yesBtn.style.transform = "none"; // Büyütme efektini sıfırla (tam ekran olacak zaten)
+        yesBtn.style.borderRadius = "0";
+        yesBtn.style.display = "flex";
+        yesBtn.style.justifyContent = "center";
+        yesBtn.style.alignItems = "center";
+        yesBtn.style.fontSize = "50px"; // Dev yazı
+        yesBtn.innerText = "EVET ❤️";
+        yesBtn.style.zIndex = "1000";
+      }
+    });
+
+    yesBtn.addEventListener("click", function() {
+      // Her şeyi gizle
+      document.querySelector(".card").style.display = "none";
+      yesBtn.style.display = "none";
+      
+      // Mesajı göster
+      messageDiv.style.display = "block";
+      document.body.style.backgroundColor = "#ffebf0";
+    });
+  </script>
+
+</body>
+</html>
